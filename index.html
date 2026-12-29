@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISCIPLINE</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #08090d;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 25px 20px;
+}
+header { margin-top: 25px; }
+.logo {
+  color: #b8e36b;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+h1 { font-size: 34px; margin-top: 12px; }
+.subtitle { color: #888; }
+.card {
+  background: #151820;
+  border: 1px solid #292d37;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 22px;
+}
+.progress {
+  height: 8px;
+  background: #292d37;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+.bar {
+  width: 0%;
+  height: 8px;
+  background: #b8e36b;
+  border-radius: 10px;
+}
+.task {
+  display: flex;
+  justify-content: space-between;
+  padding: 17px 0;
+  border-bottom: 1px solid #292d37;
+}
+button {
+  background: #b8e36b;
+  color: #08090d;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PERSONAL DEVELOPMENT</div>
+<h1>DISCIPLINE.</h1>
+<div class="subtitle">Бүгінгі күніңді басқар.</div>
+</header>
+
+<div class="card">
+<div>БҮГІНГІ ПРОГРЕСС</div>
+<h1 id="percent">0%</h1>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="count">0 / 4 орындалды</p>
+</div>
+
+<div class="card">
+<h2>Күнделікті әдеттер</h2>
+<div id="tasks"></div>
+</div>
+
+<script>
+const habits = [
+"Таң намазы",
+"Кітап оқу",
+"Ағылшын тілін үйрену",
+"Күндік жоспарды орындау"
+];
+
+const done = [];
+
+function render() {
+  document.getElementById("tasks").innerHTML =
+    habits.map((h,i) => `
+      <div class="task">
+        <span>${h}</span>
+        <input type="checkbox" ${done.includes(i) ? "checked" : ""}
+          onchange="toggle(${i})">
+      </div>
+    `).join("");
+
+  const p = Math.round(done.length / habits.length * 100);
+  document.getElementById("percent").textContent = p + "%";
+  document.getElementById("bar").style.width = p + "%";
+  document.getElementById("count").textContent =
+    done.length + " / 4 орындалды";
+}
+
+function toggle(i) {
+  if (done.includes(i)) {
+    done.splice(done.indexOf(i),1);
+  } else {
+    done.push(i);
+  }
+  render();
+}
+render();
+</script>
+</body>
+</html>
