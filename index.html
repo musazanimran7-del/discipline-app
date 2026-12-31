@@ -1,117 +1,234 @@
 
 <!DOCTYPE html>
+
 <html lang="kk">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>DISCIPLINE</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #08090d;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  padding: 25px 20px;
-}
-header { margin-top: 25px; }
-.logo {
-  color: #b8e36b;
-  font-size: 14px;
-  letter-spacing: 4px;
-}
-h1 { font-size: 34px; margin-top: 12px; }
-.subtitle { color: #888; }
-.card {
-  background: #151820;
-  border: 1px solid #292d37;
-  border-radius: 18px;
-  padding: 20px;
-  margin-top: 22px;
-}
-.progress {
-  height: 8px;
-  background: #292d37;
-  border-radius: 10px;
-  margin-top: 15px;
-}
-.bar {
-  width: 0%;
-  height: 8px;
-  background: #b8e36b;
-  border-radius: 10px;
-}
-.task {
-  display: flex;
-  justify-content: space-between;
-  padding: 17px 0;
-  border-bottom: 1px solid #292d37;
-}
-button {
-  background: #b8e36b;
-  color: #08090d;
-  border: 0;
-  padding: 12px 18px;
-  border-radius: 10px;
-  font-weight: bold;
-}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#08090d;color:white;font-family:Arial,sans-serif;padding:22px}
+
+h1{font-size:34px;margin-bottom:5px}
+
+.sub{color:#888}
+
+.card{background:#151820;border:1px solid #292d37;border-radius:16px;padding:18px;margin-top:16px}
+
+input,select,button{padding:13px;border-radius:10px;border:1px solid #393e49;background:#202530;color:white;font-size:15px}
+
+input{width:100%;margin:7px 0}
+
+button{background:#b8e36b;color:#10140b;font-weight:bold;border:0;margin-top:10px}
+
+.days{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+
+.days label{background:#252b35;padding:9px;border-radius:9px;font-size:13px}
+
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #30343d}
+
+.task input{width:auto}
+
+.task span{flex:1}
+
+.done{text-decoration:line-through;color:#777}
+
+.delete{background:#542b31;color:white;padding:8px}
+
+#bar{height:9px;background:#292d37;border-radius:10px;margin-top:12px}
+
+#fill{height:9px;background:#b8e36b;width:0%;border-radius:10px}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
-<div class="logo">PERSONAL DEVELOPMENT</div>
+
+<div style="color:#b8e36b;letter-spacing:4px">YOUR DAILY SYSTEM</div>
+
 <h1>DISCIPLINE.</h1>
-<div class="subtitle">Бүгінгі күніңді басқар.</div>
+
+<div class="sub">Күн сайын бір қадам алға.</div>
+
 </header>
 
 <div class="card">
-<div>БҮГІНГІ ПРОГРЕСС</div>
+
+<h2>Бүгінгі прогресс</h2>
+
 <h1 id="percent">0%</h1>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<p id="count">0 / 4 орындалды</p>
+
+<div id="bar"><div id="fill"></div></div>
+
+<p id="count" class="sub">0 / 0 орындалды</p>
+
 </div>
 
 <div class="card">
-<h2>Күнделікті әдеттер</h2>
+
+<h2>Жаңа тапсырма</h2>
+
+<input id="taskName" placeholder="Тапсырма атауы">
+
+<div class="days">
+
+<label><input type="checkbox" value="1"> Дс</label>
+
+<label><input type="checkbox" value="2"> Сс</label>
+
+<label><input type="checkbox" value="3"> Ср</label>
+
+<label><input type="checkbox" value="4"> Бс</label>
+
+<label><input type="checkbox" value="5"> Жм</label>
+
+<label><input type="checkbox" value="6"> Сб</label>
+
+<label><input type="checkbox" value="0"> Жс</label>
+
+</div>
+
+<button onclick="addTask()">+ Тапсырма қосу</button>
+
+</div>
+
+<div class="card">
+
+<h2>Бүгінгі жоспар</h2>
+
 <div id="tasks"></div>
+
 </div>
 
 <script>
-const habits = [
-"Таң намазы",
-"Кітап оқу",
-"Ағылшын тілін үйрену",
-"Күндік жоспарды орындау"
-];
 
-const done = [];
+let tasks=JSON.parse(localStorage.getItem("disciplineTasks")||"[]");
 
-function render() {
-  document.getElementById("tasks").innerHTML =
-    habits.map((h,i) => `
-      <div class="task">
-        <span>${h}</span>
-        <input type="checkbox" ${done.includes(i) ? "checked" : ""}
-          onchange="toggle(${i})">
-      </div>
-    `).join("");
+const today=new Date().getDay();
 
-  const p = Math.round(done.length / habits.length * 100);
-  document.getElementById("percent").textContent = p + "%";
-  document.getElementById("bar").style.width = p + "%";
-  document.getElementById("count").textContent =
-    done.length + " / 4 орындалды";
+const date=new Date().toDateString();
+
+function save(){
+
+ localStorage.setItem("disciplineTasks",JSON.stringify(tasks));
+
+ render();
+
 }
 
-function toggle(i) {
-  if (done.includes(i)) {
-    done.splice(done.indexOf(i),1);
-  } else {
-    done.push(i);
-  }
-  render();
+function addTask(){
+
+ let name=document.getElementById("taskName").value.trim();
+
+ let days=[...document.querySelectorAll(".days input:checked")].map(x=>Number(x.value));
+
+ if(!name){alert("Тапсырма атауын жаз!");return}
+
+ if(!days.length){alert("Кемінде бір күн таңда!");return}
+
+ tasks.push({id:Date.now(),name,days,doneDate:""});
+
+ document.getElementById("taskName").value="";
+
+ document.querySelectorAll(".days input").forEach(x=>x.checked=false);
+
+ save();
+
 }
+
+function toggle(id){
+
+ let t=tasks.find(x=>x.id===id);
+
+ t.doneDate=t.doneDate===date?"":date;
+
+ save();
+
+}
+
+function removeTask(id){
+
+ if(confirm("Тапсырманы өшіресің бе?")){
+
+ tasks=tasks.filter(x=>x.id!==id);
+
+ save();
+
+ }
+
+}
+
+function render(){
+
+ let todayTasks=tasks.filter(t=>t.days.includes(today));
+
+ let area=document.getElementById("tasks");
+
+ area.innerHTML="";
+
+ todayTasks.forEach(t=>{
+
+ let done=t.doneDate===date;
+
+ let div=document.createElement("div");
+
+ div.className="task";
+
+ let check=document.createElement("input");
+
+ check.type="checkbox";
+
+ check.checked=done;
+
+ check.onchange=()=>toggle(t.id);
+
+ let span=document.createElement("span");
+
+ span.textContent=t.name;
+
+ if(done)span.className="done";
+
+ let del=document.createElement("button");
+
+ del.className="delete";
+
+ del.textContent="Өшіру";
+
+ del.onclick=()=>removeTask(t.id);
+
+ div.append(check,span,del);
+
+ area.append(div);
+
+ });
+
+ let completed=todayTasks.filter(t=>t.doneDate===date).length;
+
+ let p=todayTasks.length?Math.round(completed/todayTasks.length*100):0;
+
+ document.getElementById("percent").textContent=p+"%";
+
+ document.getElementById("fill").style.width=p+"%";
+
+ document.getElementById("count").textContent=completed+" / "+todayTasks.length+" орындалды";
+
+}
+
 render();
+
 </script>
+
 </body>
+
 </html>
