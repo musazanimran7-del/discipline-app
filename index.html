@@ -1,339 +1,235 @@
 <!DOCTYPE html>
-
 <html lang="kk">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DISCIPLINE</title>
-
 <style>
-
 *{box-sizing:border-box}
-
-body{margin:0;background:#08090d;color:white;font-family:Arial;padding:20px 18px 95px}
-
-header{margin:20px 0 25px}
-
+body{margin:0;background:#08090d;color:white;font-family:Arial;padding:20px 18px 100px}
+header{margin:18px 0 25px}
 .logo{color:#b8e36b;letter-spacing:4px;font-size:13px}
-
 h1{font-size:32px;margin:12px 0 5px}
-
-.sub{color:#888}
-
-.card{background:#151820;border:1px solid #292d37;border-radius:18px;padding:18px;margin:15px 0}
-
 h2{font-size:21px}
-
-input,button{font-size:15px;border-radius:11px;padding:13px}
-
-input[type=text]{width:100%;background:#222630;color:white;border:1px solid #393e49;margin:8px 0}
-
+.sub{color:#888}
+.card{background:#151820;border:1px solid #292d37;border-radius:18px;padding:18px;margin:15px 0}
+input,button{font-size:15px;border-radius:11px;padding:12px}
+input[type=text],input[type=number]{width:100%;background:#222630;color:white;border:1px solid #393e49;margin:7px 0}
 button{border:0;background:#b8e36b;color:#10140b;font-weight:bold}
-
-.days{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-
-.days label{background:#252b35;padding:9px;border-radius:10px;font-size:13px}
-
-.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #30343d}
-
+.days{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.days label{background:#252b35;padding:8px;border-radius:9px;font-size:13px}
+.task{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #30343d}
 .task input{width:20px;height:20px}
-
 .task span{flex:1}
-
 .done{text-decoration:line-through;color:#777}
-
 .del{background:#542b31;color:white;padding:8px}
-
-#bar{height:9px;background:#292d37;border-radius:10px}
-
-#fill{height:9px;background:#b8e36b;border-radius:10px;width:0}
-
 .page{display:none}
-
 .page.active{display:block}
-
-nav{position:fixed;bottom:0;left:0;right:0;background:#151820;border-top:1px solid #30343d;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:5}
-
-nav button{background:transparent;color:#aaa;font-size:12px;padding:8px 5px}
-
-nav button.active{color:#b8e36b}
-
 .big{font-size:30px;color:#b8e36b;font-weight:bold}
-
+#bar{height:9px;background:#292d37;border-radius:10px}
+#fill{height:9px;background:#b8e36b;border-radius:10px;width:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151820;border-top:1px solid #30343d;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#aaa;font-size:11px;padding:8px 3px}
+nav button.active{color:#b8e36b}
+.small{font-size:13px;color:#999}
 </style>
-
 </head>
-
 <body>
-
 <header>
-
 <div class="logo">YOUR DAILY SYSTEM</div>
-
 <h1>DISCIPLINE.</h1>
-
 <div class="sub">Күн сайын бір қадам алға.</div>
-
 </header>
 
 <section id="home" class="page active">
-
 <div class="card">
-
 <h2>Бүгінгі прогресс</h2>
-
 <div class="big" id="percent">0%</div>
-
 <div id="bar"><div id="fill"></div></div>
-
 <p class="sub" id="count">0 / 0 орындалды</p>
-
 </div>
-
 <div class="card">
-
 <h2>Бүгінгі тапсырмалар</h2>
-
 <div id="today"></div>
-
 </div>
-
+<div class="card">
+<h2>Бүгінгі жаттығулар</h2>
+<div id="todayWorkouts"></div>
+</div>
 </section>
 
 <section id="planner" class="page">
-
 <div class="card">
-
 <h2>Жаңа тапсырма</h2>
-
 <input id="taskName" type="text" placeholder="Тапсырма атауы">
-
 <div class="days">
-
 <label><input type="checkbox" value="1"> Дс</label>
-
 <label><input type="checkbox" value="2"> Сс</label>
-
 <label><input type="checkbox" value="3"> Ср</label>
-
 <label><input type="checkbox" value="4"> Бс</label>
-
 <label><input type="checkbox" value="5"> Жм</label>
-
 <label><input type="checkbox" value="6"> Сб</label>
-
 <label><input type="checkbox" value="0"> Жс</label>
-
 </div>
-
 <button onclick="addTask()">+ Тапсырма қосу</button>
-
 </div>
-
 <div class="card">
-
 <h2>Барлық тапсырмалар</h2>
-
 <div id="allTasks"></div>
-
 </div>
+</section>
 
+<section id="workout" class="page">
+<div class="card">
+<h2>Жаттығу қосу</h2>
+<input id="exerciseName" type="text" placeholder="Жаттығу атауы">
+<label class="small">Сет саны</label>
+<input id="sets" type="number" min="1" max="20" placeholder="Мысалы: 3">
+<label class="small">Әр сеттегі қайталау саны</label>
+<input id="reps" type="number" min="1" max="100" placeholder="Мысалы: 10">
+<p class="small">Қай күндері орындайсың?</p>
+<div class="days">
+<label><input type="checkbox" value="1"> Дс</label>
+<label><input type="checkbox" value="2"> Сс</label>
+<label><input type="checkbox" value="3"> Ср</label>
+<label><input type="checkbox" value="4"> Бс</label>
+<label><input type="checkbox" value="5"> Жм</label>
+<label><input type="checkbox" value="6"> Сб</label>
+<label><input type="checkbox" value="0"> Жс</label>
+</div>
+<button onclick="addWorkout()">+ Жаттығу қосу</button>
+</div>
+<div class="card">
+<h2>Менің жаттығуларым</h2>
+<div id="workoutList"></div>
+</div>
 </section>
 
 <section id="stats" class="page">
-
 <div class="card">
-
 <h2>Статистика</h2>
-
 <div class="big" id="totalDone">0</div>
-
-<p class="sub">Орындалған тапсырмалар саны (барлық уақыт)</p>
-
+<p class="sub">Орындалған тапсырмалар саны</p>
 <div class="big" id="totalTasks">0</div>
-
 <p class="sub">Жоспарланған тапсырмалар саны</p>
-
+<div class="big" id="totalWorkouts">0</div>
+<p class="sub">Қосылған жаттығулар саны</p>
 </div>
-
 </section>
 
 <section id="settings" class="page">
-
 <div class="card">
-
 <h2>Баптаулар</h2>
-
 <p>DISCIPLINE</p>
-
 <p class="sub">Тілі: Қазақша</p>
-
 <p class="sub">Тақырыбы: Қараңғы</p>
-
-<p class="sub">Нұсқа: 2.0</p>
-
+<p class="sub">Нұсқа: 3.0</p>
 </div>
-
 </section>
 
 <nav>
-
 <button class="active" onclick="showPage('home',this)">⌂<br>Басты бет</button>
-
 <button onclick="showPage('planner',this)">▤<br>Жоспар</button>
-
+<button onclick="showPage('workout',this)">✦<br>Тренировка</button>
 <button onclick="showPage('stats',this)">▥<br>Статистика</button>
-
-<button onclick="showPage('settings',this)">⚙<br>Баптаулар</button>
-
+<button onclick="showPage('settings',this)">⚙<br>Баптау</button>
 </nav>
 
 <script>
-
 let tasks=JSON.parse(localStorage.getItem("disciplineTasks")||"[]");
-
+let workouts=JSON.parse(localStorage.getItem("disciplineWorkouts")||"[]");
 const todayKey=()=>new Date().toDateString();
-
 const todayDay=()=>new Date().getDay();
 
 function save(){
-
  localStorage.setItem("disciplineTasks",JSON.stringify(tasks));
-
+ localStorage.setItem("disciplineWorkouts",JSON.stringify(workouts));
  render();
-
 }
-
 function showPage(id,btn){
-
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
  document.getElementById(id).classList.add("active");
-
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-
  btn.classList.add("active");
-
  render();
-
 }
-
 function addTask(){
-
  let name=document.getElementById("taskName").value.trim();
-
- let days=[...document.querySelectorAll(".days input:checked")].map(x=>Number(x.value));
-
- if(!name){alert("Тапсырма атауын жаз!");return}
-
- if(!days.length){alert("Кемінде бір күн таңда!");return}
-
+ let days=[...document.querySelectorAll("#planner .days input:checked")].map(x=>Number(x.value));
+ if(!name||!days.length){alert("Атауын жазып, күндерді таңда!");return}
  tasks.push({id:Date.now(),name,days,doneDate:""});
-
  document.getElementById("taskName").value="";
-
- document.querySelectorAll(".days input").forEach(x=>x.checked=false);
-
+ document.querySelectorAll("#planner .days input").forEach(x=>x.checked=false);
  save();
-
 }
-
-function toggle(id){
-
- let t=tasks.find(x=>x.id===id);
-
+function addWorkout(){
+ let name=document.getElementById("exerciseName").value.trim();
+ let sets=Number(document.getElementById("sets").value);
+ let reps=Number(document.getElementById("reps").value);
+ let days=[...document.querySelectorAll("#workout .days input:checked")].map(x=>Number(x.value));
+ if(!name||sets<1||reps<1||!days.length){alert("Барлық мәліметті толтыр!");return}
+ workouts.push({id:Date.now(),name,sets,reps,days,doneDate:""});
+ document.getElementById("exerciseName").value="";
+ document.getElementById("sets").value="";
+ document.getElementById("reps").value="";
+ document.querySelectorAll("#workout .days input").forEach(x=>x.checked=false);
+ save();
+}
+function toggle(id,type){
+ let list=type==="workout"?workouts:tasks;
+ let t=list.find(x=>x.id===id);
  t.doneDate=t.doneDate===todayKey()?"":todayKey();
-
  save();
-
 }
-
-function removeTask(id){
-
- if(confirm("Тапсырманы өшіресің бе?")){
-
- tasks=tasks.filter(x=>x.id!==id);
-
+function removeItem(id,type){
+ if(confirm("Өшіресің бе?")){
+ if(type==="workout")workouts=workouts.filter(x=>x.id!==id);
+ else tasks=tasks.filter(x=>x.id!==id);
  save();
-
  }
-
 }
-
-function makeTask(t){
-
+function makeItem(t,type){
  let div=document.createElement("div");
-
  div.className="task";
-
  let check=document.createElement("input");
-
  check.type="checkbox";
-
  check.checked=t.doneDate===todayKey();
-
- check.onchange=()=>toggle(t.id);
-
+ check.onchange=()=>toggle(t.id,type);
  let span=document.createElement("span");
-
- span.textContent=t.name;
-
+ span.textContent=t.name+(type==="workout"?" — "+t.sets+" сет × "+t.reps:"");
  if(check.checked)span.className="done";
-
  let del=document.createElement("button");
-
  del.className="del";
-
  del.textContent="Өшіру";
-
- del.onclick=()=>removeTask(t.id);
-
+ del.onclick=()=>removeItem(t.id,type);
  div.append(check,span,del);
-
  return div;
-
 }
-
 function render(){
-
  let todays=tasks.filter(t=>t.days.includes(todayDay()));
-
  let area=document.getElementById("today");
-
  area.innerHTML="";
-
- todays.forEach(t=>area.append(makeTask(t)));
-
+ todays.forEach(t=>area.append(makeItem(t,"task")));
  let completed=todays.filter(t=>t.doneDate===todayKey()).length;
-
  let percent=todays.length?Math.round(completed/todays.length*100):0;
-
  document.getElementById("percent").textContent=percent+"%";
-
  document.getElementById("fill").style.width=percent+"%";
-
  document.getElementById("count").textContent=completed+" / "+todays.length+" орындалды";
-
  let all=document.getElementById("allTasks");
-
  all.innerHTML="";
-
- tasks.forEach(t=>all.append(makeTask(t)));
-
+ tasks.forEach(t=>all.append(makeItem(t,"task")));
+ let todayW=workouts.filter(w=>w.days.includes(todayDay()));
+ let wa=document.getElementById("todayWorkouts");
+ wa.innerHTML="";
+ todayW.forEach(w=>wa.append(makeItem(w,"workout")));
+ let wl=document.getElementById("workoutList");
+ wl.innerHTML="";
+ workouts.forEach(w=>wl.append(makeItem(w,"workout")));
  document.getElementById("totalTasks").textContent=tasks.length;
-
  document.getElementById("totalDone").textContent=tasks.filter(t=>t.doneDate!=="").length;
-
+ document.getElementById("totalWorkouts").textContent=workouts.length;
 }
-
 render();
-
 </script>
-
 </body>
-
 </html>
