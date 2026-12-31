@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 <html lang="kk">
@@ -15,37 +14,55 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#08090d;color:white;font-family:Arial,sans-serif;padding:22px}
+body{margin:0;background:#08090d;color:white;font-family:Arial;padding:20px 18px 95px}
 
-h1{font-size:34px;margin-bottom:5px}
+header{margin:20px 0 25px}
+
+.logo{color:#b8e36b;letter-spacing:4px;font-size:13px}
+
+h1{font-size:32px;margin:12px 0 5px}
 
 .sub{color:#888}
 
-.card{background:#151820;border:1px solid #292d37;border-radius:16px;padding:18px;margin-top:16px}
+.card{background:#151820;border:1px solid #292d37;border-radius:18px;padding:18px;margin:15px 0}
 
-input,select,button{padding:13px;border-radius:10px;border:1px solid #393e49;background:#202530;color:white;font-size:15px}
+h2{font-size:21px}
 
-input{width:100%;margin:7px 0}
+input,button{font-size:15px;border-radius:11px;padding:13px}
 
-button{background:#b8e36b;color:#10140b;font-weight:bold;border:0;margin-top:10px}
+input[type=text]{width:100%;background:#222630;color:white;border:1px solid #393e49;margin:8px 0}
 
-.days{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+button{border:0;background:#b8e36b;color:#10140b;font-weight:bold}
 
-.days label{background:#252b35;padding:9px;border-radius:9px;font-size:13px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+
+.days label{background:#252b35;padding:9px;border-radius:10px;font-size:13px}
 
 .task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #30343d}
 
-.task input{width:auto}
+.task input{width:20px;height:20px}
 
 .task span{flex:1}
 
 .done{text-decoration:line-through;color:#777}
 
-.delete{background:#542b31;color:white;padding:8px}
+.del{background:#542b31;color:white;padding:8px}
 
-#bar{height:9px;background:#292d37;border-radius:10px;margin-top:12px}
+#bar{height:9px;background:#292d37;border-radius:10px}
 
-#fill{height:9px;background:#b8e36b;width:0%;border-radius:10px}
+#fill{height:9px;background:#b8e36b;border-radius:10px;width:0}
+
+.page{display:none}
+
+.page.active{display:block}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:#151820;border-top:1px solid #30343d;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:5}
+
+nav button{background:transparent;color:#aaa;font-size:12px;padding:8px 5px}
+
+nav button.active{color:#b8e36b}
+
+.big{font-size:30px;color:#b8e36b;font-weight:bold}
 
 </style>
 
@@ -55,7 +72,7 @@ button{background:#b8e36b;color:#10140b;font-weight:bold;border:0;margin-top:10p
 
 <header>
 
-<div style="color:#b8e36b;letter-spacing:4px">YOUR DAILY SYSTEM</div>
+<div class="logo">YOUR DAILY SYSTEM</div>
 
 <h1>DISCIPLINE.</h1>
 
@@ -63,23 +80,37 @@ button{background:#b8e36b;color:#10140b;font-weight:bold;border:0;margin-top:10p
 
 </header>
 
+<section id="home" class="page active">
+
 <div class="card">
 
 <h2>Бүгінгі прогресс</h2>
 
-<h1 id="percent">0%</h1>
+<div class="big" id="percent">0%</div>
 
 <div id="bar"><div id="fill"></div></div>
 
-<p id="count" class="sub">0 / 0 орындалды</p>
+<p class="sub" id="count">0 / 0 орындалды</p>
 
 </div>
 
 <div class="card">
 
+<h2>Бүгінгі тапсырмалар</h2>
+
+<div id="today"></div>
+
+</div>
+
+</section>
+
+<section id="planner" class="page">
+
+<div class="card">
+
 <h2>Жаңа тапсырма</h2>
 
-<input id="taskName" placeholder="Тапсырма атауы">
+<input id="taskName" type="text" placeholder="Тапсырма атауы">
 
 <div class="days">
 
@@ -105,23 +136,87 @@ button{background:#b8e36b;color:#10140b;font-weight:bold;border:0;margin-top:10p
 
 <div class="card">
 
-<h2>Бүгінгі жоспар</h2>
+<h2>Барлық тапсырмалар</h2>
 
-<div id="tasks"></div>
+<div id="allTasks"></div>
 
 </div>
+
+</section>
+
+<section id="stats" class="page">
+
+<div class="card">
+
+<h2>Статистика</h2>
+
+<div class="big" id="totalDone">0</div>
+
+<p class="sub">Орындалған тапсырмалар саны (барлық уақыт)</p>
+
+<div class="big" id="totalTasks">0</div>
+
+<p class="sub">Жоспарланған тапсырмалар саны</p>
+
+</div>
+
+</section>
+
+<section id="settings" class="page">
+
+<div class="card">
+
+<h2>Баптаулар</h2>
+
+<p>DISCIPLINE</p>
+
+<p class="sub">Тілі: Қазақша</p>
+
+<p class="sub">Тақырыбы: Қараңғы</p>
+
+<p class="sub">Нұсқа: 2.0</p>
+
+</div>
+
+</section>
+
+<nav>
+
+<button class="active" onclick="showPage('home',this)">⌂<br>Басты бет</button>
+
+<button onclick="showPage('planner',this)">▤<br>Жоспар</button>
+
+<button onclick="showPage('stats',this)">▥<br>Статистика</button>
+
+<button onclick="showPage('settings',this)">⚙<br>Баптаулар</button>
+
+</nav>
 
 <script>
 
 let tasks=JSON.parse(localStorage.getItem("disciplineTasks")||"[]");
 
-const today=new Date().getDay();
+const todayKey=()=>new Date().toDateString();
 
-const date=new Date().toDateString();
+const todayDay=()=>new Date().getDay();
 
 function save(){
 
  localStorage.setItem("disciplineTasks",JSON.stringify(tasks));
+
+ render();
+
+}
+
+function showPage(id,btn){
+
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+ document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+ btn.classList.add("active");
 
  render();
 
@@ -151,7 +246,7 @@ function toggle(id){
 
  let t=tasks.find(x=>x.id===id);
 
- t.doneDate=t.doneDate===date?"":date;
+ t.doneDate=t.doneDate===todayKey()?"":todayKey();
 
  save();
 
@@ -169,17 +264,7 @@ function removeTask(id){
 
 }
 
-function render(){
-
- let todayTasks=tasks.filter(t=>t.days.includes(today));
-
- let area=document.getElementById("tasks");
-
- area.innerHTML="";
-
- todayTasks.forEach(t=>{
-
- let done=t.doneDate===date;
+function makeTask(t){
 
  let div=document.createElement("div");
 
@@ -189,7 +274,7 @@ function render(){
 
  check.type="checkbox";
 
- check.checked=done;
+ check.checked=t.doneDate===todayKey();
 
  check.onchange=()=>toggle(t.id);
 
@@ -197,11 +282,11 @@ function render(){
 
  span.textContent=t.name;
 
- if(done)span.className="done";
+ if(check.checked)span.className="done";
 
  let del=document.createElement("button");
 
- del.className="delete";
+ del.className="del";
 
  del.textContent="Өшіру";
 
@@ -209,19 +294,39 @@ function render(){
 
  div.append(check,span,del);
 
- area.append(div);
+ return div;
 
- });
+}
 
- let completed=todayTasks.filter(t=>t.doneDate===date).length;
+function render(){
 
- let p=todayTasks.length?Math.round(completed/todayTasks.length*100):0;
+ let todays=tasks.filter(t=>t.days.includes(todayDay()));
 
- document.getElementById("percent").textContent=p+"%";
+ let area=document.getElementById("today");
 
- document.getElementById("fill").style.width=p+"%";
+ area.innerHTML="";
 
- document.getElementById("count").textContent=completed+" / "+todayTasks.length+" орындалды";
+ todays.forEach(t=>area.append(makeTask(t)));
+
+ let completed=todays.filter(t=>t.doneDate===todayKey()).length;
+
+ let percent=todays.length?Math.round(completed/todays.length*100):0;
+
+ document.getElementById("percent").textContent=percent+"%";
+
+ document.getElementById("fill").style.width=percent+"%";
+
+ document.getElementById("count").textContent=completed+" / "+todays.length+" орындалды";
+
+ let all=document.getElementById("allTasks");
+
+ all.innerHTML="";
+
+ tasks.forEach(t=>all.append(makeTask(t)));
+
+ document.getElementById("totalTasks").textContent=tasks.length;
+
+ document.getElementById("totalDone").textContent=tasks.filter(t=>t.doneDate!=="").length;
 
 }
 
